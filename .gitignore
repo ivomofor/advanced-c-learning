@@ -17,3 +17,9 @@ structure_demo
 
 # Structure layout demonstration
 structure_layout_demo
+
+# Function pointer and callback demonstrations
+function_pointer_demo
+callback_demo
+driver_interface_demo
+callback_driver_demo
