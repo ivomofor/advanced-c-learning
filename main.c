@@ -1,78 +1,93 @@
 #include <stdio.h>
-#include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
 
-struct sensor_packet
+struct sensor_data
 {
-    uint8_t sensor_id;
-    bool data_ready;
+    uint32_t temperature;
+    uint16_t humidity;
+    uint8_t status;
+};
 
-    union
-    {
-        uint32_t raw_value;
-        uint32_t error_code;
-    } payload;
+struct __attribute__((packed)) packed_sensor_data
+{
+    uint8_t status;
+    uint32_t temperature;
+    uint16_t humidity;
 };
 
 int main(void)
 {
-    struct sensor_packet packet =
-    {
-        .sensor_id = 0x42,
-        .data_ready = true,
-        .payload.raw_value = 0x12345678
-    };
+    struct sensor_data readings[3] = {0};
 
-    printf("SENSOR PACKET\n");
-    printf("=============\n");
-
-    printf("Sensor ID: 0x%02X\n",
-           (unsigned int)packet.sensor_id);
-
-    printf("Data ready: %d\n",
-           packet.data_ready);
-
-    printf("Raw value: 0x%08X\n",
-           (unsigned int)packet.payload.raw_value);
-
-    printf("\nMEMORY INFORMATION\n");
-    printf("==================\n");
+    printf("SENSOR DATA STRUCTURE\n");
+    printf("=====================\n");
 
     printf("Structure size: %zu bytes\n",
-           sizeof(struct sensor_packet));
+           sizeof(struct sensor_data));
 
     printf("Structure alignment: %zu bytes\n",
-           _Alignof(struct sensor_packet));
+           _Alignof(struct sensor_data));
 
-    printf("Sensor ID offset: %zu\n",
-           offsetof(struct sensor_packet, sensor_id));
+    printf("\nMEMBER OFFSETS\n");
+    printf("==============\n");
 
-    printf("Data ready offset: %zu\n",
-           offsetof(struct sensor_packet, data_ready));
+    printf("status offset: %zu\n",
+           offsetof(struct sensor_data, status));
 
-    printf("Payload offset: %zu\n",
-           offsetof(struct sensor_packet, payload));
+    printf("temperature offset: %zu\n",
+           offsetof(struct sensor_data, temperature));
 
-    printf("\nBIG-ENDIAN SERIALIZATION\n");
-    printf("========================\n");
+    printf("humidity offset: %zu\n",
+           offsetof(struct sensor_data, humidity));
 
-    uint32_t value = packet.payload.raw_value;
+    printf("\nARRAY MEMORY LAYOUT\n");
+    printf("===================\n");
 
-    uint8_t bytes[4] =
-    {
-        (uint8_t)(value >> 24),
-        (uint8_t)(value >> 16),
-        (uint8_t)(value >> 8),
-        (uint8_t)value
-    };
+    printf("Address of readings[0]: %p\n",
+           (void *)&readings[0]);
 
-    for (size_t i = 0; i < sizeof(bytes); i++)
-    {
-        printf("Byte %zu: 0x%02X\n",
-               i,
-               (unsigned int)bytes[i]);
-    }
+    printf("Address of readings[1]: %p\n",
+           (void *)&readings[1]);
+
+    printf("Address of readings[2]: %p\n",
+           (void *)&readings[2]);
+
+    printf("\nARRAY ELEMENT SPACING\n");
+    printf("=====================\n");
+
+    printf("Distance between elements: %zu bytes\n",
+           (size_t)((char *)&readings[1] -
+                    (char *)&readings[0]));
+
+    printf("\nPACKED STRUCTURE\n");
+    printf("================\n");
+
+    printf("Packed structure size: %zu bytes\n",
+           sizeof(struct packed_sensor_data));
+
+    printf("Packed structure alignment: %zu bytes\n",
+           _Alignof(struct packed_sensor_data));
+
+    printf("status offset: %zu\n",
+           offsetof(struct packed_sensor_data, status));
+
+    printf("temperature offset: %zu\n",
+           offsetof(struct packed_sensor_data, temperature));
+
+    printf("humidity offset: %zu\n",
+           offsetof(struct packed_sensor_data, humidity));
+
+    struct packed_sensor_data packed_packet = {0};
+    packed_packet.temperature = 2500;
+
+    uint32_t temperature = packed_packet.temperature;
+
+    printf("\nPACKED MEMBER VALUE\n");
+    printf("===================\n");
+
+    printf("Temperature: %u\n",
+           (unsigned int)temperature);
 
     return 0;
 }
