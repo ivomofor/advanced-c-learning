@@ -1,13 +1,16 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <stdint.h>
 
 int main(void)
 {
-    const uint32_t temperature = 250;
+    volatile bool button_pressed = false;
 
-    const uint32_t * const temperature_ptr = &temperature;
+    printf("Initial button state: %d\n", button_pressed);
 
-    printf("Temperature: %u\n", *temperature_ptr);
+    button_pressed = true;
+
+    printf("Updated button state: %d\n", button_pressed);
 
     return 0;
 }

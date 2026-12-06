@@ -1,3 +1,13 @@
+# Compiled programs
 pointer_demo
+volatile_demo_main
+register_demo
+
+# Object files
 *.o
+
+# Generated assembly
+*.s
+
+# CLion project files
 .idea/
