@@ -11,3 +11,6 @@ register_demo
 
 # CLion project files
 .idea/
+
+# Structure and union demonstration
+structure_demo
