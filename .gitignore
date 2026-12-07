@@ -23,3 +23,15 @@ function_pointer_demo
 callback_demo
 driver_interface_demo
 callback_driver_demo
+
+# Chapter 41 Lesson 6: Memory management demonstrations
+storage_duration_demo
+dynamic_memory_demo
+pointer_lifetime_demo
+calloc_demo
+realloc_demo
+memory_error_demo
+memory_ownership_demo
+object_lifetime_demo
+static_buffer_demo
+memory_pool_demo
